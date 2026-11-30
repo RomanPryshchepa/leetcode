@@ -38,44 +38,57 @@ Constraints:
  */
 public class Solution {
 
-  public static void main(String[] args) {
-    Solution solution = new Solution();
-    int[] nums;
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        int[] nums;
 
-    nums = new int[]{2, 2, 1};
-    System.out.println(solution.singleNumber(nums)); // 1
-
-    nums = new int[]{4,1,2,1,2};
-    System.out.println(solution.singleNumber(nums)); // 4
-
-    nums = new int[]{1};
-    System.out.println(solution.singleNumber(nums)); // 1
-  }
-
-  public int singleNumberV2(int[] nums) {
-    if (nums.length == 1) {
-      return nums[0];
+        nums = new int[]{2, 2, 1};
+        System.out.println(solution.singleNumber(nums)); // 1
+        System.out.println(solution.singleNumber2(nums)); // 1
+        System.out.println(solution.singleNumber3(nums)); // 1
+        System.out.println();
+        nums = new int[]{4, 1, 2, 1, 2};
+        System.out.println(solution.singleNumber(nums)); // 4
+        System.out.println(solution.singleNumber2(nums)); // 4
+        System.out.println(solution.singleNumber3(nums)); // 4
+        System.out.println();
+        nums = new int[]{1};
+        System.out.println(solution.singleNumber(nums)); // 1
+        System.out.println(solution.singleNumber2(nums)); // 1
+        System.out.println(solution.singleNumber3(nums)); // 1
     }
-    int res = nums[0];
-    for (int i = 1; i < nums.length; i++) {
-      res ^= nums[i];
-    }
-    return res;
-  }
 
-  public int singleNumber(int[] nums) {
-    if (nums.length == 1) {
-      return nums[0];
+    public int singleNumber(int[] nums) {
+        if (nums.length == 1) {
+            return nums[0];
+        }
+        int sum = 0;
+        Set<Integer> numsSet = new HashSet<>();
+        for (int num : nums) {
+            if (numsSet.add(num)) {
+                sum += num;
+            } else {
+                sum -= num;
+            }
+        }
+        return sum;
     }
-    int sum = 0;
-    Set<Integer> numsSet = new HashSet<>();
-    for (int i = 0; i < nums.length; i++) {
-      if (numsSet.add(nums[i])) {
-        sum += nums[i];
-      } else {
-        sum -= nums[i];
-      }
+
+    public int singleNumber2(int[] nums) {
+        if (nums.length == 1) {
+            return nums[0];
+        }
+        int res = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            res ^= nums[i];
+        }
+        return res;
     }
-    return sum;
-  }
+
+    public int singleNumber3(int[] nums) {
+        var result = 0;
+        for (var num : nums)
+            result ^= num;
+        return result;
+    }
 }
