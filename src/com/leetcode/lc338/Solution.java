@@ -45,26 +45,56 @@ Follow up:
  */
 public class Solution {
 
-  public static void main(String[] args) {
-    var solution = new Solution();
-    System.out.println(Arrays.toString(solution.countBits(2)));
-    System.out.println(Arrays.toString(solution.countBits(5)));
-  }
-
-  public int[] countBits(int n) {
-    int[] result = new int[n + 1];
-    for (int i = 0; i <= n; i++) {
-      result[i] = countBitForN(i);
+    public static void main(String[] args) {
+        var solution = new Solution();
+        System.out.println(Arrays.toString(solution.countBits(2)));
+        System.out.println(Arrays.toString(solution.countBits2(2)));
+        System.out.println();
+        System.out.println(Arrays.toString(solution.countBits(5)));
+        System.out.println(Arrays.toString(solution.countBits2(5)));
     }
-    return result;
-  }
 
-  private static int countBitForN(int n) {
-    int counter = 0;
-    while (n > 0) {
-      counter += n % 2;
-      n = n / 2;
+    public int[] countBits(int n) {
+        int[] result = new int[n + 1];
+        for (int i = 0; i <= n; i++) {
+            result[i] = countBitForN(i);
+        }
+        return result;
     }
-    return counter;
-  }
+
+    private static int countBitForN(int n) {
+        int counter = 0;
+        while (n > 0) {
+            counter += n % 2;
+            n = n / 2;
+        }
+        return counter;
+    }
+
+    public int[] countBits2(int n) {
+        var result = new int[n + 1];
+        var powerOf2 = 2;
+        result[0] = 0;
+        for (var i = 1; i <= n; i++) {
+            if (i % 2 == 1)
+                result[i] = result[i - 1] + 1;
+            else if (i == powerOf2) {
+                result[i] = 1;
+                powerOf2 *= 2;
+            } else if (i % 4 == 0)
+                result[i] = result[i - 1] - countEnd1s(i - 1) + 1;
+            else
+                result[i] = result[i - 1];
+        }
+        return result;
+    }
+
+    private int countEnd1s(int n) {
+        var result = 0;
+        while (n % 2 != 0) {
+            result++;
+            n = n >> 1;
+        }
+        return result;
+    }
 }
