@@ -51,30 +51,45 @@ Follow up: Could you implement a solution using only O(1) extra space complexity
  */
 public class Solution {
 
-  public static void main(String[] args) {
-    Solution solution = new Solution();
-    System.out.println(solution.missingNumber(new int[]{3, 0, 1}));
-    System.out.println(solution.missingNumber2(new int[]{3, 0, 1}));
-    System.out.println(solution.missingNumber(new int[]{0, 1}));
-    System.out.println(solution.missingNumber2(new int[]{0, 1}));
-    System.out.println(solution.missingNumber(new int[]{9, 6, 4, 2, 3, 5, 7, 0, 1}));
-    System.out.println(solution.missingNumber2(new int[]{9, 6, 4, 2, 3, 5, 7, 0, 1}));
-  }
-
-  public int missingNumber2(int[] nums) {
-    var sum = 0;
-    for (int num : nums) {
-      sum += num;
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        System.out.println(solution.missingNumber(new int[]{3, 0, 1}));
+        System.out.println(solution.missingNumber2(new int[]{3, 0, 1}));
+        System.out.println(solution.missingNumber3(new int[]{3, 0, 1}));
+        System.out.println();
+        System.out.println(solution.missingNumber(new int[]{0, 1}));
+        System.out.println(solution.missingNumber2(new int[]{0, 1}));
+        System.out.println(solution.missingNumber3(new int[]{0, 1}));
+        System.out.println();
+        System.out.println(solution.missingNumber(new int[]{9, 6, 4, 2, 3, 5, 7, 0, 1}));
+        System.out.println(solution.missingNumber2(new int[]{9, 6, 4, 2, 3, 5, 7, 0, 1}));
+        System.out.println(solution.missingNumber3(new int[]{9, 6, 4, 2, 3, 5, 7, 0, 1}));
     }
-    return (nums.length + 1) * nums.length / 2 - sum;
-  }
 
-  public int missingNumber(int[] nums) {
-    var result = 0;
-    for (int i = 0; i < nums.length; i++) {
-      result += i - nums[i];
+    public int missingNumber(int[] nums) {
+        var result = 0;
+        for (int i = 0; i < nums.length; i++) {
+            result += i - nums[i];
+        }
+        result += nums.length;
+        return result;
     }
-    result += nums.length;
-    return result;
-  }
+
+    public int missingNumber2(int[] nums) {
+        var sum = 0;
+        for (int num : nums) {
+            sum += num;
+        }
+        return (nums.length + 1) * nums.length / 2 - sum;
+    }
+
+    public int missingNumber3(int[] nums) {
+        var sumAll = nums.length;
+        var sum = 0;
+        for (var i = 0; i < nums.length; i++) {
+            sum += nums[i];
+            sumAll += i;
+        }
+        return sumAll - sum;
+    }
 }
