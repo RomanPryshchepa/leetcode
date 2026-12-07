@@ -49,17 +49,26 @@ Follow up: If this function is called many times, how would you optimize it?
 public class Solution {
     public static void main(String[] args) {
         var solution = new Solution();
-        System.out.println(solution.HammingWeight(11));
-        System.out.println(solution.HammingWeight(128));
-        System.out.println(solution.HammingWeight(2147483645));
+        System.out.println(solution.hammingWeight(11));
+        System.out.println(solution.hammingWeight2(11));
+        System.out.println();
+        System.out.println(solution.hammingWeight(128));
+        System.out.println(solution.hammingWeight2(128));
+        System.out.println();
+        System.out.println(solution.hammingWeight(2147483645));
+        System.out.println(solution.hammingWeight2(2147483645));
     }
 
-    public int HammingWeight(int n) {
+    public int hammingWeight(int n) {
         var counter = 0;
         while (n > 0) {
             counter += n % 2;
             n = n / 2;
         }
         return counter;
+    }
+
+    public int hammingWeight2(int n) {
+        return Integer.bitCount(n);
     }
 }
