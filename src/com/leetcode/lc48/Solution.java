@@ -41,6 +41,16 @@ public class Solution {
         System.out.println(Arrays.deepToString(matrix));
         solution.rotate(matrix);
         System.out.println(Arrays.deepToString(matrix));
+        System.out.println();
+        matrix = new int[][] {{1,2,3},{4,5,6},{7,8,9}};
+        System.out.println(Arrays.deepToString(matrix));
+        solution.rotate2(matrix);
+        System.out.println(Arrays.deepToString(matrix));
+        System.out.println();
+        matrix = new int[][] {{5,1,9,11},{2,4,8,10},{13,3,6,7},{15,14,12,16}};
+        System.out.println(Arrays.deepToString(matrix));
+        solution.rotate2(matrix);
+        System.out.println(Arrays.deepToString(matrix));
     }
 
     public void rotate(int[][] matrix) {
@@ -59,6 +69,23 @@ public class Solution {
                 tmp = matrix[i][j];
                 matrix[i][j] = matrix[matrix.length - 1 - j][matrix.length - 1 - i];
                 matrix[matrix.length - 1 - j][matrix.length - 1 - i] = tmp;
+            }
+        }
+    }
+
+    public void rotate2(int[][] matrix) {
+        for (var j = 0; j < matrix[0].length; j++) {
+            for (var i = 0; i < matrix.length / 2; i++) {
+                matrix[i][j] += matrix[matrix.length - i - 1][j];
+                matrix[matrix.length - i - 1][j] = matrix[i][j] - matrix[matrix.length - i - 1][j];
+                matrix[i][j] -= matrix[matrix.length - i - 1][j];
+            }
+        }
+        for (var i = 1; i < matrix.length; i++) {
+            for (var j = 0; j < i; j++) {
+                matrix[i][j] += matrix[j][i];
+                matrix[j][i] = matrix[i][j] - matrix[j][i];
+                matrix[i][j] -= matrix[j][i];
             }
         }
     }
