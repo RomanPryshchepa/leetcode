@@ -41,45 +41,85 @@ Follow up:
  */
 public class Solution {
 
-  public static void main(String[] args) {
-    Solution solution = new Solution();
-    int[][] matrix;
+    public static void main(String[] args) {
+        Solution solution = new Solution();
 
-    matrix = new int[][]{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};
-    solution.setZeroes(matrix);
-    for (int i = 0; i < matrix.length; i++) {
-      System.out.println(Arrays.toString(matrix[i]));
-    }
+        int[][] matrix;
 
-    System.out.println();
-
-    matrix = new int[][]{{0, 1, 2, 0}, {3, 4, 5, 2}, {1, 3, 1, 5}};
-    solution.setZeroes(matrix);
-    for (int i = 0; i < matrix.length; i++) {
-      System.out.println(Arrays.toString(matrix[i]));
-    }
-  }
-
-  public void setZeroes(int[][] matrix) {
-    HashSet<Integer> iSet = new HashSet<>();
-    HashSet<Integer> jSet = new HashSet<>();
-    for (int i = 0; i < matrix.length; i++) {
-      for (int j = 0; j < matrix[0].length; j++) {
-        if (matrix[i][j] == 0) {
-          iSet.add(i);
-          jSet.add(j);
+        matrix = new int[][]{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};
+        solution.setZeroes(matrix);
+        for (int[] ints : matrix) {
+            System.out.println(Arrays.toString(ints));
         }
-      }
+
+        System.out.println();
+
+        matrix = new int[][]{{1, 1, 1}, {1, 0, 1}, {1, 1, 1}};
+        solution.setZeroes2(matrix);
+        for (int[] ints : matrix) {
+            System.out.println(Arrays.toString(ints));
+        }
+
+        System.out.println();
+
+        matrix = new int[][]{{0, 1, 2, 0}, {3, 4, 5, 2}, {1, 3, 1, 5}};
+        solution.setZeroes(matrix);
+        for (int[] ints : matrix) {
+            System.out.println(Arrays.toString(ints));
+        }
+
+        System.out.println();
+
+        matrix = new int[][]{{0, 1, 2, 0}, {3, 4, 5, 2}, {1, 3, 1, 5}};
+        solution.setZeroes2(matrix);
+        for (int[] ints : matrix) {
+            System.out.println(Arrays.toString(ints));
+        }
     }
-    for (Integer i : iSet) {
-      for (int j = 0; j < matrix[0].length; j++) {
-        matrix[i][j] = 0;
-      }
+
+    public void setZeroes(int[][] matrix) {
+        HashSet<Integer> iSet = new HashSet<>();
+        HashSet<Integer> jSet = new HashSet<>();
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[0].length; j++) {
+                if (matrix[i][j] == 0) {
+                    iSet.add(i);
+                    jSet.add(j);
+                }
+            }
+        }
+        for (Integer i : iSet) {
+            for (int j = 0; j < matrix[0].length; j++) {
+                matrix[i][j] = 0;
+            }
+        }
+        for (Integer j : jSet) {
+            for (int i = 0; i < matrix.length; i++) {
+                matrix[i][j] = 0;
+            }
+        }
     }
-    for (Integer j : jSet) {
-      for (int i = 0; i < matrix.length; i++) {
-        matrix[i][j] = 0;
-      }
+
+    public void setZeroes2(int[][] matrix) {
+        var arrI = new int[200];
+        var arrJ = new int[200];
+        for (var i = 0; i < matrix.length; i++) {
+            for (var j = 0; j < matrix[i].length; j++) {
+                if (matrix[i][j] == 0) {
+                    arrI[i] = 1;
+                    arrJ[j] = 1;
+                }
+            }
+        }
+        for (var i = 0; i < arrI.length; i++) {
+            if (arrI[i] == 1)
+                for (var j = 0; j < matrix[i].length; j++)
+                    matrix[i][j] = 0;
+        }
+        for (var j = 0; j < arrJ.length; j++) {
+            if (arrJ[j] == 1)
+                for (var i = 0; i < matrix.length; i++)
+                    matrix[i][j] = 0;
+        }
     }
-  }
 }
