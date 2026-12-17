@@ -40,65 +40,77 @@ Constraints:
  */
 public class Solution {
 
-  public static void main(String[] args) {
-    Solution solution = new Solution();
+    public static void main(String[] args) {
+        Solution solution = new Solution();
 
-    System.out.println(solution.isHappy(19));
-    System.out.println(solution.isHappy2(19));
-    System.out.println(solution.isHappy3(19));
-    System.out.println();
+        System.out.println(solution.isHappy(19));
+        System.out.println(solution.isHappy2(19));
+        System.out.println(solution.isHappy3(19));
+        System.out.println(solution.isHappy4(19));
+        System.out.println();
 
-    System.out.println(solution.isHappy(2));
-    System.out.println(solution.isHappy2(2));
-    System.out.println(solution.isHappy3(2));
-  }
+        System.out.println(solution.isHappy(2));
+        System.out.println(solution.isHappy2(2));
+        System.out.println(solution.isHappy3(2));
+        System.out.println(solution.isHappy4(2));
+    }
 
-  public boolean isHappy(int n) {
-    long newN = n;
-    var set  = new HashSet<Long>();
-    while (newN <= Integer.MAX_VALUE) {
-      newN = getSumSquaresDigits(newN);
-      if (newN == 1) {
-        return true;
-      }
-      if (!set.add(newN))
+    public boolean isHappy(int n) {
+        long newN = n;
+        var set = new HashSet<Long>();
+        while (newN <= Integer.MAX_VALUE) {
+            newN = getSumSquaresDigits(newN);
+            if (newN == 1) {
+                return true;
+            }
+            if (!set.add(newN))
+                return false;
+        }
         return false;
     }
-    return false;
-  }
 
-  public boolean isHappy2(int n) {
-    var set = new HashSet<Integer>();
-    while (n != 1 && set.add(n))
-      n = getSquareDigitSum(n);
-    return n == 1;
-  }
-
-  public boolean isHappy3(int n) {
-    var slow = n;
-    var fast = n;
-    do {
-      slow = getSquareDigitSum(slow);
-      fast = getSquareDigitSum(getSquareDigitSum(fast));
-    } while (slow != 1 && fast != 1 && slow != fast);
-    return slow == 1 || fast == 1;
-  }
-
-  private int getSquareDigitSum(int n) {
-    var sum = 0;
-    while (n > 0) {
-      sum += (n % 10) * (n % 10);
-      n /= 10;
+    public boolean isHappy2(int n) {
+        var set = new HashSet<Integer>();
+        while (n != 1 && set.add(n))
+            n = getSquareDigitSum(n);
+        return n == 1;
     }
-    return sum;
-  }
 
-  private long getSumSquaresDigits(long n) {
-    long sum = 0;
-    while (n > 0) {
-      sum += (n % 10) * (n % 10);
-      n /= 10;
+    public boolean isHappy3(int n) {
+        var slow = n;
+        var fast = n;
+        do {
+            slow = getSquareDigitSum(slow);
+            fast = getSquareDigitSum(getSquareDigitSum(fast));
+        } while (slow != 1 && fast != 1 && slow != fast);
+        return slow == 1 || fast == 1;
     }
-    return sum;
-  }
+
+    public boolean isHappy4(int n) {
+        var sp = n;
+        var fp = getSquareDigitSum(n);
+        while (sp != fp) {
+            sp = getSquareDigitSum(sp);
+            fp = getSquareDigitSum(getSquareDigitSum(fp));
+        }
+        return sp == 1;
+    }
+
+    private int getSquareDigitSum(int n) {
+        var sum = 0;
+        while (n > 0) {
+            sum += (n % 10) * (n % 10);
+            n /= 10;
+        }
+        return sum;
+    }
+
+    private long getSumSquaresDigits(long n) {
+        long sum = 0;
+        while (n > 0) {
+            sum += (n % 10) * (n % 10);
+            n /= 10;
+        }
+        return sum;
+    }
 }
